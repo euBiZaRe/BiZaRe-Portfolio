@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import SeoHead from '../components/layout/SeoHead';
 import Services from '../components/Services';
 import Configurator from '../components/Configurator';
 
@@ -32,19 +33,22 @@ export default function ServicesPage({
   }, []);
 
   return (
-    <div style={{ paddingTop: '100px', minHeight: '100vh', backgroundColor: 'var(--bg-dark)' }}>
-      {/* Founding-Client Callout Banner */}
+    <main id="main-content" style={{ paddingTop: '100px', minHeight: '100vh', backgroundColor: 'var(--bg-dark)' }}>
+      <SeoHead
+        title="Website Development Services & Quote Configurator | BiZaRe"
+        description="Fixed-price website packages, bespoke quotations, interactive live previews, and project scope planning by BiZaRe."
+      />
+      {/* Indicative Starting Prices Callout Banner */}
       <div className="container" style={{ marginBottom: '32px' }}>
         <div style={{
-          background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.12) 0%, rgba(79, 70, 229, 0.04) 100%)',
-          border: '1px solid rgba(124, 58, 237, 0.25)',
+          background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.14) 0%, rgba(204, 255, 0, 0.05) 100%)',
+          border: '1px solid var(--primary-border)',
           borderRadius: '12px',
           padding: '16px 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           gap: '12px',
-          boxShadow: '0 4px 20px rgba(124, 58, 237, 0.05)',
           position: 'relative',
           overflow: 'hidden'
         }}>
@@ -54,17 +58,15 @@ export default function ServicesPage({
             left: 0,
             width: '4px',
             height: '100%',
-            backgroundColor: 'var(--primary)'
+            backgroundColor: 'var(--lime)'
           }}></div>
-          <span style={{ fontSize: '1.2rem' }}>🚀</span>
-          <span style={{ 
-            color: 'white', 
-            fontWeight: '600', 
+          <span style={{
+            color: 'var(--text-main)',
+            fontWeight: '600',
             fontSize: '0.95rem',
-            letterSpacing: '0.02em',
             textAlign: 'center'
           }}>
-            Founding-client pricing — rates locked in for your future projects.
+            Indicative starting prices — configurable per scope and confirmed upon project review.
           </span>
         </div>
       </div>
@@ -90,6 +92,6 @@ export default function ServicesPage({
           />
         </div>
       )}
-    </div>
+    </main>
   );
 }

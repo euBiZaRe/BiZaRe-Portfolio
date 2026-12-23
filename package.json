@@ -12,7 +12,7 @@
     "deploy": "gh-pages -d dist -r https://github.com/euBiZaRe/BiZaRe-Portfolio.git -b gh-pages -f"
   },
   "dependencies": {
-    "firebase": "^11.10.0",
+    "@supabase/supabase-js": "^2.120.1",
     "framer-motion": "^12.38.0",
     "hls.js": "^1.6.16",
     "lucide-react": "^1.7.0",
@@ -30,6 +30,7 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "gh-pages": "^6.3.0",
     "globals": "^17.4.0",
+    "supabase": "^3.7.0",
     "vite": "^8.0.4"
   }
 }

@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 import { Clock, Hammer, Rocket } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { inProgressProjects as fallbackProjects } from '../data/projects';
-import { db } from '../firebase';
-import { doc, onSnapshot } from 'firebase/firestore';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 
 const InProgressCard = ({ project }) => {
@@ -57,16 +56,21 @@ const InProgressProjects = () => {
   const [projects, setProjects] = useState(fallbackProjects);
 
   useEffect(() => {
-    // Listen for real-time updates from Firestore
-    const unsub = onSnapshot(doc(db, 'in_progress_projects', 'current'), (docSnap) => {
-      if (docSnap.exists()) {
-        setProjects(docSnap.data().projects);
-      }
-    }, (error) => {
-      console.error("Firestore listen error:", error);
-    });
-
-    return () => unsub();
+    if (!isSupabaseConfigured || !supabase) return undefined;
+    let mounted = true;
+    supabase
+      .from('site_content')
+      .select('content')
+      .eq('key', 'in_progress_projects')
+      .maybeSingle()
+      .then(({ data }) => {
+        if (mounted && Array.isArray(data?.content)) {
+          setProjects(data.content);
+        }
+      });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   return (

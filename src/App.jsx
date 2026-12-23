@@ -1,18 +1,29 @@
-import React, { useState, useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
+import PortfolioPage from './pages/PortfolioPage';
 import ProjectDetails from './pages/ProjectDetails';
-import Admin from './pages/Admin';
-import AIChat from './pages/AIChat';
-import StreamPage from './pages/StreamPage';
+import StorePage from './pages/StorePage';
+import ProductDetailsPage from './pages/ProductDetailsPage';
+import CheckoutSuccessPage from './pages/CheckoutSuccessPage';
+import CheckoutCancelPage from './pages/CheckoutCancelPage';
+import SocialsPage from './pages/SocialsPage';
+import ContactPage from './pages/ContactPage';
+import AccountPage from './pages/AccountPage';
+import AuthPage from './pages/AuthPage';
+import AdminPage from './pages/AdminPage';
+import NotFoundPage from './pages/NotFoundPage';
+import ProtectedRoute from './components/layout/ProtectedRoute';
+import { AuthProvider } from './contexts/AuthContext';
 import ScopeBoard from './components/ScopeBoard';
 import OnboardingWizard from './components/OnboardingWizard';
 import './App.css';
 
-// Currency Conversion System
+// Currency Conversion System (retained from master)
 const CURRENCY_CONVERSION = {
   USD: { rate: 1.0, symbol: '$' },
   GBP: { rate: 0.78, symbol: '£' },
@@ -27,7 +38,7 @@ const formatPrice = (usdAmount, currCode = 'USD') => {
   return `${config.symbol}${converted.toLocaleString()}`;
 };
 
-// Default scopes
+// Default scopes (retained from master)
 const DEFAULT_PROJECT_SCOPE = {
   packageId: 'business-platform',
   packageName: 'Business Website',
@@ -50,17 +61,12 @@ const DEFAULT_SUBSCRIPTION_SCOPE = {
 };
 
 function AppContent() {
-  const location = useLocation();
-  const isChatPage = location.pathname === '/ai-demo';
-
-  // Global States
-  const [billingModel, setBillingModel] = useState('project'); 
-  const [currency, setCurrency] = useState('USD'); 
+  const [billingModel, setBillingModel] = useState('project');
+  const [currency, setCurrency] = useState('USD');
   const [scope, setScope] = useState(DEFAULT_PROJECT_SCOPE);
   const [isScopeBoardOpen, setIsScopeBoardOpen] = useState(false);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
 
-  // Toast notifications
   const [toastText, setToastText] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
 
@@ -84,40 +90,32 @@ function AppContent() {
   };
 
   const handleSelectPackage = (pkgId, model) => {
-    setScope(prev => ({
+    setScope((prev) => ({
       ...prev,
       packageId: pkgId,
       billingModel: model
     }));
-    triggerToast(`Selected package tier inside planner.`);
-    
-    // Scroll to configurator
-    const configuratorEl = document.getElementById('configurator');
-    if (configuratorEl) {
-      configuratorEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    triggerToast('Selected package tier inside planner.');
   };
 
   return (
     <div className="App">
-      {!isChatPage && (
-        <Navbar 
-          cartCount={scope.packageId ? 1 : 0} 
-          onCartOpen={() => setIsScopeBoardOpen(true)}
-          currency={currency}
-          onCurrencyChange={(curr) => {
-            setCurrency(curr);
-            triggerToast(`Currency switched to ${curr}`);
-          }}
-        />
-      )}
-      
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+
+      <Navbar
+        cartCount={scope ? 1 : 0}
+        onCartOpen={() => setIsScopeBoardOpen(true)}
+        currency={currency}
+        onCurrencyChange={setCurrency}
+      />
+
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route 
-          path="/services" 
+        <Route path="/about" element={<AboutPage />} />
+        <Route
+          path="/services"
           element={
-            <ServicesPage 
+            <ServicesPage
               billingModel={billingModel}
               onBillingModelChange={handleBillingModelChange}
               currency={currency}
@@ -129,17 +127,31 @@ function AppContent() {
               formatPrice={formatPrice}
               onSelectPackage={handleSelectPackage}
             />
-          } 
+          }
         />
+        <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/portfolio/:slug" element={<ProjectDetails />} />
         <Route path="/project/:id" element={<ProjectDetails />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/ai-demo" element={<AIChat />} />
-        <Route path="/stream" element={<StreamPage />} />
+        <Route path="/store" element={<StorePage currency={currency} formatPrice={formatPrice} />} />
+        <Route path="/store/checkout/success" element={<ProtectedRoute><CheckoutSuccessPage /></ProtectedRoute>} />
+        <Route path="/store/checkout/cancel" element={<CheckoutCancelPage />} />
+        <Route path="/store/:slug" element={<ProductDetailsPage currency={currency} formatPrice={formatPrice} />} />
+        <Route path="/socials" element={<SocialsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
+        <Route path="/login" element={<AuthPage initialMode="login" />} />
+        <Route path="/register" element={<AuthPage initialMode="register" />} />
+        <Route path="/admin" element={<ProtectedRoute requireAdmin><AdminPage /></ProtectedRoute>} />
+        <Route path="/ai-demo" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/photography" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/garage" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/sim-racing" element={<Navigate to="/store" replace />} />
+        <Route path="/stream" element={<Navigate to="/store" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      
-      {!isChatPage && <Footer />}
 
-      {/* Scope Board Panel Drawer */}
+      <Footer />
+
       <ScopeBoard
         isOpen={isScopeBoardOpen}
         onClose={() => setIsScopeBoardOpen(false)}
@@ -166,7 +178,6 @@ function AppContent() {
         }}
       />
 
-      {/* Onboarding Wizard Portal */}
       <OnboardingWizard
         isOpen={isOnboardingOpen}
         onClose={() => setIsOnboardingOpen(false)}
@@ -179,8 +190,7 @@ function AppContent() {
         }}
       />
 
-      {/* Dynamic Toast Alerts */}
-      <div className={`toast ${toastVisible ? 'show' : ''}`} style={{ borderLeftColor: 'var(--primary)' }}>
+      <div className={`toast ${toastVisible ? 'show' : ''}`} style={{ borderLeftColor: 'var(--lime)' }}>
         <div style={{ fontWeight: '600', color: 'white', fontSize: '0.9rem' }}>{toastText}</div>
       </div>
     </div>
@@ -189,9 +199,11 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <AuthProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </AuthProvider>
   );
 }
 

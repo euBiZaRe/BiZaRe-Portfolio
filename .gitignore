@@ -10,7 +10,16 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.env
+.env.local
+.env.*.local
 *.local
+
+# Supabase local temp/branches
+supabase/.branches
+supabase/.temp
+supabase/.env
+supabase/functions/.env
 
 # Editor directories and files
 .vscode/*

@@ -47,7 +47,7 @@ export default function Services({ onSelectPackage, billingModel, onBillingModel
       icon: <Layers size={24} color="var(--accent)" />,
       tagline: 'Perfect for: Startup ideas, booking systems, dashboards, membership platforms',
       basePrice: 799,
-      description: "A full-stack, database-driven application tailored to your workflow — the same class of build behind GRiD UP's live telemetry and member systems.",
+      description: "A full-stack, database-driven application tailored to your workflow — complete with authentication, admin dashboards, and API integrations.",
       features: [
         'Authentication',
         'Database',
@@ -188,9 +188,8 @@ export default function Services({ onSelectPackage, billingModel, onBillingModel
             >
               {pkg.popular && (
                 <div style={{
-                  position: 'absolute',
-                  top: '16px',
-                  right: '16px',
+                  alignSelf: 'flex-end',
+                  marginBottom: '10px',
                   background: 'linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%)',
                   padding: '4px 12px',
                   borderRadius: '12px',

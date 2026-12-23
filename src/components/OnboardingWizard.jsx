@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send, ArrowLeft, ArrowRight, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
+import { submitEnquiry } from '../services/backend';
 
 export default function OnboardingWizard({ scope, isOpen, onClose, onSubmitSuccess, currency, formatPrice }) {
   if (!isOpen) return null;
@@ -63,15 +64,26 @@ export default function OnboardingWizard({ scope, isOpen, onClose, onSubmitSucce
     setStep(prev => prev - 1);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateStep3()) return;
 
     setLoading(true);
+    setErrors((prev) => ({ ...prev, submit: null }));
 
-    // Simulate developer analysis and portal submission
-    setTimeout(() => {
-      setLoading(false);
+    const composedMessage = `Project: ${formData.projectName.trim()} | Timeline: ${formData.startDate}\n\n${formData.projectDesc.trim()}`;
+
+    try {
+      await submitEnquiry({
+        type: 'website_quote',
+        name: formData.contactName,
+        email: formData.contactEmail,
+        topic: formData.projectName.trim(),
+        contactMethod: formData.preferredContactMethod,
+        contactHandle: formData.contactHandle,
+        scope: { ...scope, currency },
+        message: composedMessage.length >= 15 ? composedMessage : `${composedMessage} (Website quote enquiry)`
+      });
       setSuccess(true);
       if (onSubmitSuccess) {
         onSubmitSuccess({
@@ -79,7 +91,14 @@ export default function OnboardingWizard({ scope, isOpen, onClose, onSubmitSucce
           scope
         });
       }
-    }, 2000);
+    } catch (err) {
+      setErrors((prev) => ({
+        ...prev,
+        submit: err?.message || 'Unable to submit enquiry. Please check your details and try again.'
+      }));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

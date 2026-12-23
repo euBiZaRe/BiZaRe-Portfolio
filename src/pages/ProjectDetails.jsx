@@ -5,8 +5,10 @@ import { ArrowLeft, ExternalLink, Code, CheckCircle2 } from 'lucide-react';
 import { projects } from '../data/projects';
 
 const ProjectDetails = () => {
-  const { id } = useParams();
-  const project = projects.find(p => p.id === parseInt(id));
+  const { id, slug } = useParams();
+  const project = slug
+    ? projects.find(p => p.slug === slug)
+    : projects.find(p => p.id === parseInt(id, 10));
 
   // Scroll to top on load
   useEffect(() => {
@@ -26,7 +28,7 @@ const ProjectDetails = () => {
     <div className="project-details-page">
       <div className="container">
         <div style={{ padding: '120px 0 40px' }}>
-          <Link to="/" className="back-link" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)', textDecoration: 'none', marginBottom: '30px', width: 'fit-content', transition: 'color 0.3s' }}>
+          <Link to="/portfolio" className="back-link" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)', textDecoration: 'none', marginBottom: '30px', width: 'fit-content', transition: 'color 0.3s' }}>
             <ArrowLeft size={20} /> Back to Portfolio
           </Link>
           

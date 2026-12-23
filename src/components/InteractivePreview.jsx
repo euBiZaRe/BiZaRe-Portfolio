@@ -54,7 +54,7 @@ export default function InteractivePreview({ packageId, features, pagesCount, bi
 
   // Preset 3 (Social Community Feed) states
   const [feedPosts, setFeedPosts] = useState([
-    { id: 'f1', author: 'Matty Roberts', avatar: 'MR', content: 'Just deployed the new telemetry dashboard for GRiD UP Sim Racing! The speed dials are rendering at 60fps.', likes: 12, liked: false },
+    { id: 'f1', author: 'Matty Roberts', avatar: 'MR', content: 'Just deployed the new analytics dashboard for BiZaRe Web Studio! Real-time metrics are rendering at 60fps.', likes: 12, liked: false },
     { id: 'f2', author: 'Alex Cortez', avatar: 'AC', content: 'Loving the custom ecommerce checkout template. Smooth Stripe transitions.', likes: 7, liked: false }
   ]);
   const [newPostInput, setNewPostInput] = useState('');
@@ -614,7 +614,7 @@ export default function InteractivePreview({ packageId, features, pagesCount, bi
                     {/* Creative Card grid mockups */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       {[
-                        { title: 'GRiD UP telemetry', type: 'Community App' },
+                        { title: 'Analytics Dashboard', type: 'Web Application' },
                         { title: 'Esports Roster Portal', type: 'Database app' }
                       ].map((item, idx) => (
                         <div key={idx} style={{ padding: '8px', border: `1px solid ${s.border}`, borderRadius: '4px', background: s.card, textAlign: 'left', cursor: 'pointer' }}>

@@ -1,0 +1,15 @@
+{
+  "name": "BiZaRe — Digital Studio, Storefront & Motorsport Hub",
+  "short_name": "BiZaRe",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0F14",
+  "theme_color": "#0D0F14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
